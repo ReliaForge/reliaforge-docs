@@ -1,0 +1,130 @@
+:root {
+  --vp-font-family-base: "Inter", "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vp-font-family-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --vp-c-bg: #f8f9fb;
+  --vp-c-bg-alt: #f1f3f7;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #eef1f5;
+  --vp-c-text-1: #0f172a;
+  --vp-c-text-2: #475569;
+  --vp-c-text-3: #5b6677;
+  --vp-c-divider: #dfe3ea;
+  --vp-c-gutter: #e4e8ee;
+  --vp-c-brand-1: #007e50;
+  --vp-c-brand-2: #006842;
+  --vp-c-brand-3: #005536;
+  --vp-c-brand-soft: rgba(0, 126, 80, 0.1);
+  --vp-nav-bg-color: rgba(248, 249, 251, 0.92);
+  --vp-sidebar-bg-color: #f1f3f7;
+  --vp-code-block-bg: #eef1f5;
+  --vp-layout-max-width: 1440px;
+  --rf-rule: #dfe3ea;
+  --rf-code-border: #d5dce6;
+}
+
+.dark {
+  --vp-c-bg: #0b0c0e;
+  --vp-c-bg-alt: #111317;
+  --vp-c-bg-elv: #15181d;
+  --vp-c-bg-soft: #13161b;
+  --vp-c-text-1: #f3f5f8;
+  --vp-c-text-2: #9ca5b4;
+  --vp-c-text-3: #7d8797;
+  --vp-c-divider: #242830;
+  --vp-c-gutter: #1f232b;
+  --vp-c-brand-1: #34d399;
+  --vp-c-brand-2: #4ade80;
+  --vp-c-brand-3: #6ee7b7;
+  --vp-c-brand-soft: rgba(52, 211, 153, 0.12);
+  --vp-nav-bg-color: rgba(11, 12, 14, 0.92);
+  --vp-sidebar-bg-color: #111317;
+  --vp-code-block-bg: #12151a;
+  --rf-rule: #242830;
+  --rf-code-border: #262b35;
+}
+
+html {
+  background: var(--vp-c-bg);
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-kerning: normal;
+  font-variant-numeric: tabular-nums;
+  text-rendering: optimizeLegibility;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
+
+.VPNavBar {
+  background: var(--vp-nav-bg-color);
+  backdrop-filter: blur(14px);
+}
+
+.VPNavBar .divider-line {
+  background: var(--rf-rule);
+}
+
+.VPNavBarTitle .logo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.VPNavBarTitle .title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dark .VPNavBarTitle .logo {
+  filter: brightness(0) invert(1);
+}
+
+.VPNavBarMenuLink,
+.VPNavBarMenuGroup .text {
+  font-size: 14px;
+  font-weight: 520;
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  letter-spacing: -0.025em;
+}
+
+.vp-doc div[class*="language-"] {
+  border: 1px solid var(--rf-code-border);
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.vp-doc table {
+  border: 1px solid var(--rf-rule);
+}
+
+.vp-doc tr:nth-child(2n) {
+  background: var(--vp-c-bg-soft);
+}
+
+.VPSidebar {
+  border-right: 1px solid var(--rf-rule);
+}
+
+.VPSidebarItem .link:hover,
+.VPSidebarItem .link.active {
+  color: var(--vp-c-brand-1);
+}
+
+.VPDocFooter {
+  border-top-color: var(--rf-rule);
+}

@@ -1,0 +1,51 @@
+{
+  "name": "reliaforge-docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bilingual SRE documentation for the ReliaForge plugin operations platform.",
+  "license": "MIT",
+  "author": "Sajo Luo",
+  "homepage": "https://docs.reliaforge.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ReliaForge/reliaforge-docs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ReliaForge/reliaforge-docs/issues"
+  },
+  "engines": {
+    "node": ">=22.12",
+    "npm": ">=10"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs --host=127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint:code": "eslint .",
+    "lint:markdown": "markdownlint-cli2 \"**/*.md\" \"#node_modules\" \"#docs/.vitepress/cache\" \"#docs/.vitepress/dist\" \"#playwright-report\" \"#test-results\"",
+    "lint": "npm run lint:code && npm run lint:markdown",
+    "test:unit": "node --test scripts/check-open-source-hygiene.test.mjs scripts/check-locale-parity.test.mjs",
+    "check:i18n": "node scripts/check-locale-parity.mjs docs",
+    "test:e2e": "playwright test",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs --host=127.0.0.1",
+    "check:hygiene": "node scripts/check-open-source-hygiene.mjs ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.5",
+    "eslint": "10.15.0",
+    "globals": "17.14.0",
+    "markdownlint-cli2": "0.24.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.73.0",
+    "vitepress": "2.0.0-alpha.21"
+  },
+  "overrides": {
+    "picomatch": "npm:@ryotsu/picomatch@4.0.7-a",
+    "micromark-extension-math": {
+      "katex": "0.18.10"
+    }
+  }
+}
