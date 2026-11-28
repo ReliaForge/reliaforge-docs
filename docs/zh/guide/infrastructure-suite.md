@@ -1,6 +1,6 @@
 # 接入基础设施套件
 
-官方 [`reliaforge-plugins`](https://github.com/ReliaForge/reliaforge-plugins) 套件内置六款全栈插件，方便 SRE 团队和自建 Homelab 玩家用单个容器集中管理虚拟化宿主机、Kubernetes 集群、GitOps 交付、可观测性与运维审计。
+[`reliaforge-plugins`](https://github.com/ReliaForge/reliaforge-plugins) 内置六个官方插件，可在单个容器里接入 Proxmox VE、Kubernetes、Argo CD、Prometheus/Loki/Alertmanager 与本地 SQLite 审计。
 
 ## 内置插件清单
 

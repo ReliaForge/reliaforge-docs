@@ -1,6 +1,6 @@
 # 生产部署
 
-生产环境最稳妥、省心的部署方式，是用单个容器同时托管后端接口和编译后的前端控制台，前面放一层负责身份认证的反向代理，所有请求走同一来源。
+推荐用单个容器同时提供后端接口与编译后的前端静态文件，前面放一层负责认证的反向代理，所有请求走同一来源。
 
 ## 方式一：单进程容器一体化部署（推荐）
 
@@ -40,6 +40,6 @@ RELIAFORGE_CONSOLE_DIR=/srv/reliaforge/console reliaforge
 npm run build:demo
 ```
 
-用于构建部署在 `demo.reliaforge.dev` 的纯静态演示包，使用 Hash 路由和预设数据离线运行，不含后端和写操作。完整前端构建命令见 [`reliaforge-frontend`](https://github.com/ReliaForge/reliaforge-frontend)。
+用于构建部署在 `demo.reliaforge.dev` 的纯静态演示包，使用 Hash 路由和六个官方插件的内置模拟数据离线运行，不含后端和写操作。完整前端构建命令见 [`reliaforge-frontend`](https://github.com/ReliaForge/reliaforge-frontend)。
 
 对外暴露实例前，请先通读[安全模型](../reference/security.md)。

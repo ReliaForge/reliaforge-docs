@@ -1,18 +1,17 @@
-# ReliaForge Documentation
+# ReliaForge docs
 
 [简体中文](README_CN.md)
 
-This repository builds the bilingual documentation site published at
-[docs.reliaforge.dev](https://docs.reliaforge.dev/).
+Source for [docs.reliaforge.dev](https://docs.reliaforge.dev/).
 
-- [Product overview](https://reliaforge.dev/)
-- [Documentation](https://docs.reliaforge.dev/)
-- [Read-only demo](https://demo.reliaforge.dev/)
-- [Python backend](https://github.com/ReliaForge/reliaforge-backend)
-- [React console and Plugin SDK](https://github.com/ReliaForge/reliaforge-frontend)
-- [Official infrastructure plugins](https://github.com/ReliaForge/reliaforge-plugins)
+- [reliaforge.dev](https://reliaforge.dev/)
+- [docs.reliaforge.dev](https://docs.reliaforge.dev/)
+- [demo.reliaforge.dev](https://demo.reliaforge.dev/)
+- [`reliaforge-backend`](https://github.com/ReliaForge/reliaforge-backend)
+- [`reliaforge-frontend`](https://github.com/ReliaForge/reliaforge-frontend)
+- [`reliaforge-plugins`](https://github.com/ReliaForge/reliaforge-plugins)
 
-## Run locally
+## Local dev
 
 Requires Node.js 22.12+ and npm 10+.
 
@@ -23,7 +22,7 @@ npm run dev
 
 Open `http://127.0.0.1:5173/`.
 
-## Verify before pushing
+## Checks
 
 ```bash
 npm run typecheck

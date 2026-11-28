@@ -4,10 +4,10 @@ test("English docs root opens directly into task-oriented documentation", async 
   await page.goto("./")
 
   await expect(page.locator("html")).toHaveAttribute("lang", "en-US")
-  await expect(page.getByRole("heading", { name: "ReliaForge documentation", level: 1 })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "ReliaForge docs", level: 1 })).toBeVisible()
   await expect(page.getByRole("link", { name: "Connect infrastructure" }).first()).toBeVisible()
-  await expect(page.getByRole("link", { name: "reliaforge.dev" })).toHaveAttribute("href", "https://reliaforge.dev/")
-  await expect(page.getByRole("link", { name: "read-only demo" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "reliaforge.dev", exact: true })).toHaveAttribute("href", "https://reliaforge.dev/")
+  await expect(page.getByRole("link", { name: "demo.reliaforge.dev", exact: true })).toHaveAttribute(
     "href",
     "https://demo.reliaforge.dev/",
   )
@@ -19,7 +19,7 @@ test("Chinese docs root exposes localized index and destinations", async ({ page
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-CN")
   await expect(page.getByRole("heading", { name: "ReliaForge 文档", level: 1 })).toBeVisible()
   await expect(page.getByRole("link", { name: "接入基础设施套件" }).first()).toBeVisible()
-  await expect(page.getByRole("link", { name: "只读在线演示" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "demo.reliaforge.dev", exact: true })).toHaveAttribute(
     "href",
     "https://demo.reliaforge.dev/?lang=zh",
   )

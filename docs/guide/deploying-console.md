@@ -1,8 +1,6 @@
 # Deploy in production
 
-The simplest and safest way to run ReliaForge in production is a single container serving both the
-backend API and the built console on one origin, behind a reverse proxy that authenticates
-operators.
+Run a single container serving both the backend API and the compiled React console on one origin, behind an authenticating reverse proxy.
 
 ## Option 1: Single-process container (recommended)
 
@@ -51,9 +49,9 @@ If any required production auth setting is missing, `reliaforge` refuses to star
 npm run build:demo
 ```
 
-Generates the static hash-routed bundle published at `demo.reliaforge.dev`. It runs entirely on
-preset JSON fixtures with no backend or write actions. For frontend development commands, see
-[`reliaforge-frontend`](https://github.com/ReliaForge/reliaforge-frontend).
+Generates the static hash-routed bundle published at `demo.reliaforge.dev`. It runs in the browser
+with built-in mock views for all six official plugins and makes no backend API calls. For frontend
+commands, see [`reliaforge-frontend`](https://github.com/ReliaForge/reliaforge-frontend).
 
 Review the [security model](../reference/security.md) before exposing an instance outside a private
 network.

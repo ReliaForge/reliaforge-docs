@@ -1,8 +1,6 @@
 # Connect infrastructure
 
-The official [`reliaforge-plugins`](https://github.com/ReliaForge/reliaforge-plugins) suite bundles
-six full-stack plugins so SRE teams and homelab operators can manage hypervisors, clusters, GitOps,
-observability, and audit logs from one container.
+[`reliaforge-plugins`](https://github.com/ReliaForge/reliaforge-plugins) packages six official plugins for Proxmox VE, Kubernetes, Argo CD, Prometheus/Loki/Alertmanager, and local SQLite audit logging in one container.
 
 ## Included plugins
 
