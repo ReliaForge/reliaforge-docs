@@ -16,17 +16,32 @@
 Disable any plugin you do not run by listing its ID in `RELIAFORGE_DISABLED_PLUGINS`, for example
 `["demo","runbook","gitops_argocd"]`.
 
-## Build the all-in-one container
+## Run with Docker Compose
 
-[`reliaforge-plugins`](https://github.com/ReliaForge/reliaforge-plugins) ships a multi-stage
-`deploy/Dockerfile` that compiles `reliaforge-frontend`, builds all six plugin UI bundles, installs
-`reliaforge-backend` and `reliaforge-plugins`, and sets `RELIAFORGE_CONSOLE_DIR` automatically:
+Pull the prebuilt all-in-one image (`ghcr.io/reliaforge/reliaforge:latest`) with [`deploy/compose.yaml`](https://github.com/ReliaForge/reliaforge-plugins/blob/main/deploy/compose.yaml):
 
-```bash
-git clone https://github.com/ReliaForge/reliaforge-plugins.git
-cd reliaforge-plugins
-docker build -f deploy/Dockerfile -t reliaforge-suite:local .
+```yaml
+services:
+  reliaforge:
+    image: ghcr.io/reliaforge/reliaforge:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      RELIAFORGE_ENVIRONMENT: production
+      RELIAFORGE_HOST: 0.0.0.0
+      RELIAFORGE_AUTH_MODE: proxy
+      RELIAFORGE_PROXY_TRUSTED_NETWORKS: '["198.51.100.0/24"]'
+      RELIAFORGE_PROXY_SHARED_SECRET: "replace-with-32-char-random-secret-here"
+      RELIAFORGE_OPS_AUDIT_DB_PATH: /data/audit.sqlite3
+    volumes:
+      - reliaforge-data:/data
+
+volumes:
+  reliaforge-data:
 ```
+
+To build from source instead, place `reliaforge-backend`, `reliaforge-frontend`, and `reliaforge-plugins` in one parent directory and run `docker build -f reliaforge-plugins/deploy/Dockerfile -t reliaforge:local .`.
 
 ## Configure environment variables
 
@@ -38,15 +53,15 @@ RELIAFORGE_ENVIRONMENT=production
 RELIAFORGE_HOST=0.0.0.0
 RELIAFORGE_PORT=8000
 RELIAFORGE_AUTH_MODE=proxy
-RELIAFORGE_TRUSTED_PROXIES='["198.51.100.0/24"]'
-RELIAFORGE_PROXY_AUTH_SECRET="replace-with-strong-random-secret"
+RELIAFORGE_PROXY_TRUSTED_NETWORKS='["198.51.100.0/24"]'
+RELIAFORGE_PROXY_SHARED_SECRET="replace-with-32-char-random-secret-here"
 RELIAFORGE_DISABLED_PLUGINS='["demo","runbook"]'
 
 # SQLite ops audit
 RELIAFORGE_OPS_AUDIT_DB_PATH=/data/ops-audit.sqlite3
 
 # Proxmox VE (keep read_only=true or restrict allowed_action_vmids)
-RELIAFORGE_PROXMOX_API_URL=https://pve.example.com:8006/api2/json
+RELIAFORGE_PROXMOX_API_URL=https://pve.example.com:8006
 RELIAFORGE_PROXMOX_TOKEN_ID=example-ops@pve!reliaforge
 RELIAFORGE_PROXMOX_TOKEN_SECRET="replace-with-pve-token-secret"
 RELIAFORGE_PROXMOX_READ_ONLY=false

@@ -15,15 +15,32 @@
 
 不需要的插件可直接列入 `RELIAFORGE_DISABLED_PLUGINS` 禁用，例如 `["demo","runbook","gitops_argocd"]`。
 
-## 构建一体化容器镜像
+## Docker Compose 快速启动
 
-[`reliaforge-plugins`](https://github.com/ReliaForge/reliaforge-plugins) 提供了多阶段 `deploy/Dockerfile`，一次构建即可打包 `reliaforge-frontend`、全部六款插件前端模块、`reliaforge-backend` 与插件 Python 包，并自动配置 `RELIAFORGE_CONSOLE_DIR`：
+直接使用预构建镜像 `ghcr.io/reliaforge/reliaforge:latest` 与 [`deploy/compose.yaml`](https://github.com/ReliaForge/reliaforge-plugins/blob/main/deploy/compose.yaml)：
 
-```bash
-git clone https://github.com/ReliaForge/reliaforge-plugins.git
-cd reliaforge-plugins
-docker build -f deploy/Dockerfile -t reliaforge-suite:local .
+```yaml
+services:
+  reliaforge:
+    image: ghcr.io/reliaforge/reliaforge:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      RELIAFORGE_ENVIRONMENT: production
+      RELIAFORGE_HOST: 0.0.0.0
+      RELIAFORGE_AUTH_MODE: proxy
+      RELIAFORGE_PROXY_TRUSTED_NETWORKS: '["198.51.100.0/24"]'
+      RELIAFORGE_PROXY_SHARED_SECRET: "replace-with-32-char-random-secret-here"
+      RELIAFORGE_OPS_AUDIT_DB_PATH: /data/audit.sqlite3
+    volumes:
+      - reliaforge-data:/data
+
+volumes:
+  reliaforge-data:
 ```
+
+如需从源码本地构建镜像，将 `reliaforge-backend`、`reliaforge-frontend` 与 `reliaforge-plugins` 放在同一父目录下执行 `docker build -f reliaforge-plugins/deploy/Dockerfile -t reliaforge:local .`。
 
 ## 环境变量配置
 
@@ -34,15 +51,15 @@ RELIAFORGE_ENVIRONMENT=production
 RELIAFORGE_HOST=0.0.0.0
 RELIAFORGE_PORT=8000
 RELIAFORGE_AUTH_MODE=proxy
-RELIAFORGE_TRUSTED_PROXIES='["198.51.100.0/24"]'
-RELIAFORGE_PROXY_AUTH_SECRET="replace-with-strong-random-secret"
+RELIAFORGE_PROXY_TRUSTED_NETWORKS='["198.51.100.0/24"]'
+RELIAFORGE_PROXY_SHARED_SECRET="replace-with-32-char-random-secret-here"
 RELIAFORGE_DISABLED_PLUGINS='["demo","runbook"]'
 
 # SQLite ops audit
 RELIAFORGE_OPS_AUDIT_DB_PATH=/data/ops-audit.sqlite3
 
 # Proxmox VE (keep read_only=true or restrict allowed_action_vmids)
-RELIAFORGE_PROXMOX_API_URL=https://pve.example.com:8006/api2/json
+RELIAFORGE_PROXMOX_API_URL=https://pve.example.com:8006
 RELIAFORGE_PROXMOX_TOKEN_ID=example-ops@pve!reliaforge
 RELIAFORGE_PROXMOX_TOKEN_SECRET="replace-with-pve-token-secret"
 RELIAFORGE_PROXMOX_READ_ONLY=false

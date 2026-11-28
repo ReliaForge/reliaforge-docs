@@ -21,8 +21,8 @@ ReliaForge 将只读健康探活与运维操作严格分离，在 HTTP 变更、
 
 生产模式（`RELIAFORGE_AUTH_MODE=proxy`）对每个受保护请求强制执行四项检查：
 
-1. 直接 TCP 对端地址命中 `RELIAFORGE_TRUSTED_PROXIES` 网段。
-2. 代理共享密钥请求头与 `RELIAFORGE_PROXY_AUTH_SECRET` 常量时间比对一致。
+1. 直接 TCP 对端地址命中 `RELIAFORGE_PROXY_TRUSTED_NETWORKS` 网段。
+2. 代理共享密钥请求头与 `RELIAFORGE_PROXY_SHARED_SECRET` 常量时间比对一致。
 3. 操作者身份请求头存在且非空。
 4. 自动关闭交互式 OpenAPI 文档（`/api/v1/docs`）。
 

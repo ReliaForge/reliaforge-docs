@@ -32,10 +32,10 @@ public browser bundles.
 
 When `RELIAFORGE_AUTH_MODE=proxy` is set:
 
-1. Restrict `RELIAFORGE_TRUSTED_PROXIES` to the exact CIDR of your reverse proxy or ingress gateway.
-2. Inject the authenticated operator header (default `X-ReliaForge-User`) and the shared secret
-   header (`X-ReliaForge-Proxy-Secret`) at the proxy layer, stripping any client-supplied copies
-   first.
+1. Restrict `RELIAFORGE_PROXY_TRUSTED_NETWORKS` to the exact CIDR of your reverse proxy or ingress gateway.
+2. Inject the authenticated operator header (default `X-ReliaForge-Identity`) and the shared secret
+   header (`X-ReliaForge-Proxy-Secret`, matching `RELIAFORGE_PROXY_SHARED_SECRET`) at the proxy layer,
+   stripping any client-supplied copies first.
 3. Ensure the proxy preserves its direct TCP peer address to the backend and forwards WebSocket
    upgrade requests with the same auth headers.
 4. Set `RELIAFORGE_TRUSTED_ORIGINS` only if browsers connect from an origin other than the backend's

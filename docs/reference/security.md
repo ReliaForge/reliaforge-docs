@@ -31,8 +31,8 @@ mode on a shared host or non-loopback interface.
 In production (`RELIAFORGE_AUTH_MODE=proxy`), the backend enforces four non-negotiable rules before
 accepting a request:
 
-1. Direct TCP peer IP matches a CIDR in `RELIAFORGE_TRUSTED_PROXIES`.
-2. Proxy shared secret header matches `RELIAFORGE_PROXY_AUTH_SECRET` using constant-time comparison.
+1. Direct TCP peer IP matches a CIDR in `RELIAFORGE_PROXY_TRUSTED_NETWORKS`.
+2. Proxy shared secret header matches `RELIAFORGE_PROXY_SHARED_SECRET` using constant-time comparison.
 3. Operator identity header is present and non-empty.
 4. Interactive OpenAPI docs (`/api/v1/docs`) are disabled automatically.
 

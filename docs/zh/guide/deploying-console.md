@@ -27,8 +27,8 @@ RELIAFORGE_CONSOLE_DIR=/srv/reliaforge/console reliaforge
 
 启用 `RELIAFORGE_AUTH_MODE=proxy` 后，请逐项核对：
 
-1. 将 `RELIAFORGE_TRUSTED_PROXIES` 收紧为反向代理或 Ingress 网关的精确 CIDR 网段。
-2. 在代理层先清除客户端伪造的同名请求头，再注入已认证的用户身份头（默认 `X-ReliaForge-User`）和代理共享密钥头（`X-ReliaForge-Proxy-Secret`）。
+1. 将 `RELIAFORGE_PROXY_TRUSTED_NETWORKS` 收紧为反向代理或 Ingress 网关的精确 CIDR 网段。
+2. 在代理层先清除客户端伪造的同名请求头，再注入已认证的用户身份头（默认 `X-ReliaForge-Identity`）和代理共享密钥头（`X-ReliaForge-Proxy-Secret`，与 `RELIAFORGE_PROXY_SHARED_SECRET` 对应）。
 3. 确保网络链路保留反向代理到后端的真实直接 TCP 对端 IP，并在 WebSocket 升级请求上携带相同的认证请求头。
 4. 仅当浏览器访问来源与后端域名不同时，才配置 `RELIAFORGE_TRUSTED_ORIGINS`。
 
