@@ -86,10 +86,6 @@ input:focus-visible {
   letter-spacing: -0.02em;
 }
 
-.dark .VPNavBarTitle .logo {
-  filter: brightness(0) invert(1);
-}
-
 .VPNavBarMenuLink,
 .VPNavBarMenuGroup .text {
   font-size: 14px;

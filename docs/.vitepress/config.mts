@@ -123,10 +123,12 @@ export default defineConfig({
     ["meta", { property: "og:description", content: englishDescription }],
     ["meta", { property: "og:image", content: `${siteUrl}og-preview.png` }],
     ["meta", { name: "twitter:card", content: "summary_large_image" }],
-    ["link", { rel: "icon", type: "image/png", href: "/mark.png" }],
+    ["meta", { name: "twitter:image", content: `${siteUrl}og-preview.png` }],
+    ["link", { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" }],
+    ["link", { rel: "apple-touch-icon", href: "/mark.png" }],
   ],
   themeConfig: {
-    logo: "/mark.png",
+    logo: { light: "/mark-light.svg", dark: "/mark-dark.svg", alt: "" },
     siteTitle: "ReliaForge Docs",
     nav: [
       { text: "Quick start", link: "/guide/getting-started" },
