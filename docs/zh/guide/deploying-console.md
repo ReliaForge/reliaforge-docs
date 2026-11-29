@@ -28,9 +28,10 @@ RELIAFORGE_CONSOLE_DIR=/srv/reliaforge/console reliaforge
 启用 `RELIAFORGE_AUTH_MODE=proxy` 后，请逐项核对：
 
 1. 将 `RELIAFORGE_PROXY_TRUSTED_NETWORKS` 收紧为反向代理或 Ingress 网关的精确 CIDR 网段。
-2. 在代理层先清除客户端伪造的同名请求头，再注入已认证的用户身份头（默认 `X-ReliaForge-Identity`）和代理共享密钥头（`X-ReliaForge-Proxy-Secret`，与 `RELIAFORGE_PROXY_SHARED_SECRET` 对应）。
-3. 确保网络链路保留反向代理到后端的真实直接 TCP 对端 IP，并在 WebSocket 升级请求上携带相同的认证请求头。
-4. 仅当浏览器访问来源与后端域名不同时，才配置 `RELIAFORGE_TRUSTED_ORIGINS`。
+2. 在代理层先清除客户端携带的同名请求头，再注入已认证的用户身份头（默认 `X-ReliaForge-Identity`）、代理共享密钥头（`X-ReliaForge-Proxy-Secret`，与 `RELIAFORGE_PROXY_SHARED_SECRET` 对应）以及用户组请求头（默认 `X-ReliaForge-Groups`，可通过 `RELIAFORGE_PROXY_GROUPS_HEADER` 自定义，支持逗号分隔或 JSON 数组）。
+3. 配置 `RELIAFORGE_RBAC_OPERATOR_GROUPS` 与 `RELIAFORGE_RBAC_ADMIN_GROUPS` 启用三层 RBAC（`viewer` < `operator` < `admin`）。两者均留空时为兼容 v0.1 默认授予 `admin`；配置任意一项后，未命中任何组的用户自动降级为只读 `viewer`。
+4. 确保网络链路保留反向代理到后端的真实直接 TCP 对端 IP，并在 WebSocket 升级请求上携带相同的认证与用户组请求头。
+5. 仅当浏览器访问来源与后端域名不同时，才配置 `RELIAFORGE_TRUSTED_ORIGINS`。
 
 若生产认证必填项不完整，`reliaforge` 会在启动阶段直接拒绝运行。
 
@@ -40,6 +41,6 @@ RELIAFORGE_CONSOLE_DIR=/srv/reliaforge/console reliaforge
 npm run build:demo
 ```
 
-用于构建部署在 `demo.reliaforge.dev` 的纯静态演示包，使用 Hash 路由和六个官方插件的内置模拟数据离线运行，不含后端和写操作。完整前端构建命令见 [`reliaforge-frontend`](https://github.com/ReliaForge/reliaforge-frontend)。
+用于构建部署在 `demo.reliaforge.dev` 的纯静态演示包，使用 Hash 路由和内置模拟数据离线运行，不含后端也不发起真实管理请求。完整前端构建命令见 [`reliaforge-frontend`](https://github.com/ReliaForge/reliaforge-frontend)。
 
 对外暴露实例前，请先通读[安全模型](../reference/security.md)。

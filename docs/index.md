@@ -1,6 +1,6 @@
 # ReliaForge docs
 
-Self-hosted console backed by a single FastAPI process. Includes plugins for Proxmox VE, Kubernetes, Argo CD, Prometheus/Loki/Alertmanager, and SQLite audit logging, and mounts custom Python ops scripts on the same server.
+Self-hosted console backed by a single FastAPI process. Includes nine official plugins (Proxmox VE, Kubernetes, Docker Compose, Argo CD, Observability for Prometheus/Loki/Tempo/Hubble/Alertmanager, Edge Health, Storage & Backup, Infra Overview, and SQLite Ops Audit), zero-frontend schema-driven Python runbooks, and custom ESM workspaces.
 
 - Website: [reliaforge.dev](https://reliaforge.dev/)
 - Browser demo: [demo.reliaforge.dev](https://demo.reliaforge.dev/)
@@ -9,10 +9,10 @@ Self-hosted console backed by a single FastAPI process. Includes plugins for Pro
 
 | Task | Doc |
 | --- | --- |
-| Start the backend locally and scaffold a plugin | [Quick start](./guide/getting-started.md) |
-| Connect Proxmox, Kubernetes, Argo CD, and Prometheus/Loki | [Infrastructure suite](./guide/infrastructure-suite.md) |
-| Wrap a Python script as an API + console plugin | [Build a plugin](./guide/plugin-development.md) |
+| Start the backend locally and scaffold a schema runbook or API plugin | [Quick start](./guide/getting-started.md) |
+| Connect the nine-plugin infrastructure, edge, storage, and audit suite | [Connect infrastructure](./guide/infrastructure-suite.md) |
+| Build a zero-frontend Python runbook or custom React workspace | [Build a plugin](./guide/plugin-development.md) |
 | Put ReliaForge behind Envoy, Nginx, Caddy, or Cloudflare Access | [Production deploy](./guide/deploying-console.md) |
-| Proxy auth headers, WebSocket origin checks, and trust model | [Security](./reference/security.md) |
+| 3-tier proxy RBAC, group headers, WebSocket origin checks, and trust model | [Security](./reference/security.md) |
 | Map of the five repositories | [Repositories](./reference/repositories.md) |
-| Runtime loading, isolation, and UI mounting | [Architecture](./guide/architecture.md) |
+| Runtime loading, isolation, command palette, and UI mounting | [Architecture](./guide/architecture.md) |

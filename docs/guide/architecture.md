@@ -8,8 +8,8 @@ static React console. You put one authenticating reverse proxy in front of it, a
 Auth reverse proxy (Envoy / Nginx / Caddy / Cloudflare Access)
   -> ReliaForge backend (single container)
        -> static React console (RELIAFORGE_CONSOLE_DIR)
-       -> /api/v1/*           management API & plugin lifecycle
-       -> /api/v1/plugins/*   plugin REST, SSE logs, WebSocket exec, ESM UI bundles
+       -> /api/v1/*           management API, /me RBAC identity, & plugin lifecycle
+       -> /api/v1/plugins/*   plugin REST, SSE logs, WebSocket exec, schema runbooks, & ESM bundles
 ```
 
 ## Startup and failure isolation
@@ -27,24 +27,28 @@ every `manifest.json`.
 
 ## Lifecycle and shutdown
 
-State transitions (`start`, `stop`, `restart`) are serialized by the plugin manager under bounded
-timeouts. Stopping a plugin always invokes its cleanup hook, even after partial initialization, to
-close async HTTP clients, database connections, and background tasks before clearing service
-registrations.
+State transitions (`start`, `stop`, `restart`) require the `admin` role and are serialized by the
+plugin manager under bounded timeouts. Stopping a plugin always invokes its cleanup hook, even
+after partial initialization, to close async HTTP clients, database connections, and background
+tasks before clearing service registrations.
 
 Health checks return current in-memory snapshots rather than probing or mutating external systems on
 every scrape.
 
 ## Runtime console loading
 
-The React console shell ships the shared layout, navigation, authentication awareness, and
+The React console shell ships the shared layout, `⌘K` / `Ctrl+K` command palette, sidebar operator
+identity and role indicator (`GET /api/v1/me`), native `SchemaRunbookWorkspace`, and
 `@reliaforge/plugin-sdk` components (`DataTable`, `Sheet`, `LogViewer`, `TerminalPane`, `StatGrid`,
-`ConfirmActionDialog`). At runtime it fetches `/api/v1/plugins` and dynamically imports ESM bundles
-from plugins that declare `frontend.ui_mode = "esm"`, wrapping each plugin view in its own error
-boundary.
+`ConfirmActionDialog`, `CodeDiffViewer`, `TargetSwitcher`). At runtime it fetches `/api/v1/plugins`
+and handles each plugin's `frontend.ui_mode` inside an error boundary:
+
+- `ui_mode: "schema"`: renders forms, 2-step confirmation dialogs, live SSE log viewers, and run
+  history directly from `/spec` and `/runs/*` with no frontend build.
+- `ui_mode: "esm"`: dynamically imports compiled ESM bundles from `/api/v1/plugins/{id}/ui/*`.
 
 ```text
-Console shell -> live /api/v1 backend + runtime ESM plugin bundles
+Console shell -> live /api/v1 backend + schema runbooks + runtime ESM bundles
              \-> static fixture dataset (demo.reliaforge.dev)
 ```
 

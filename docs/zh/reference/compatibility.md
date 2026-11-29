@@ -16,7 +16,7 @@
 
 ## 控制台与 `@reliaforge/plugin-sdk`
 
-控制台统一请求 `/api/v1`，并为声明 `frontend.ui_mode = "esm"` 的插件动态加载前端产物。开发自定义插件界面时请对齐 `@reliaforge/plugin-sdk` `^1.1.0`，以复用宿主控制台的 React 实例、主题变量与交互组件。
+控制台统一请求 `/api/v1`，支持三种 `frontend.ui_mode`：`none`、`schema` 与 `esm`。开发 `esm` 插件工作区时请对齐 `@reliaforge/plugin-sdk` `^1.1.0`，以复用宿主控制台的 React 实例、主题变量与通用组件（`DataTable`、`Sheet`、`LogViewer`、`TerminalPane`、`StatGrid`、`ConfirmActionDialog`、`CodeDiffViewer`、`TargetSwitcher`）。
 
 ## 核心平台环境变量
 
@@ -25,6 +25,14 @@
 | `RELIAFORGE_ENVIRONMENT` | `development` | 运行环境：`development`、`test` 或 `production` |
 | `RELIAFORGE_HOST` / `RELIAFORGE_PORT` | `127.0.0.1` / `8000` | 监听地址与端口 |
 | `RELIAFORGE_AUTH_MODE` | `development` | `development`（仅限回环地址）或 `proxy` |
+| `RELIAFORGE_PROXY_IDENTITY_HEADER` | `X-ReliaForge-Identity` | 反向代理注入的操作者身份请求头名称 |
+| `RELIAFORGE_PROXY_SECRET_HEADER` | `X-ReliaForge-Proxy-Secret` | 代理请求校验的共享密钥请求头名称 |
+| `RELIAFORGE_PROXY_GROUPS_HEADER` | `X-ReliaForge-Groups` | 用户组请求头名称（支持逗号分隔或 JSON 数组） |
+| `RELIAFORGE_PROXY_TRUSTED_NETWORKS` | `[]` | 代理模式下必填的可信反向代理 CIDR JSON 列表 |
+| `RELIAFORGE_PROXY_SHARED_SECRET` | 未设置 | 代理模式下必填的共享密钥（不少于 32 个可见 ASCII 字符） |
+| `RELIAFORGE_RBAC_OPERATOR_GROUPS` | 空 | 授予 `operator` 角色的用户组（逗号分隔或 JSON 数组） |
+| `RELIAFORGE_RBAC_ADMIN_GROUPS` | 空 | 授予 `admin` 角色的用户组（逗号分隔或 JSON 数组） |
+| `RELIAFORGE_TRUSTED_ORIGINS` | `[]` | 除同源外额外放行的浏览器 Origin 列表（用于 CSRF 与 WebSocket 校验） |
 | `RELIAFORGE_CONSOLE_DIR` | 未设置 | 指定前端 `dist/` 目录，由后端单进程直接托管控制台 |
 | `RELIAFORGE_PLUGIN_PATHS` | 未设置 | 逗号分隔的本地插件父目录列表 |
 | `RELIAFORGE_PLUGIN_ENTRY_POINTS` | `true` | 是否扫描已安装 Python 包的 `reliaforge.plugins` 入口 |

@@ -1,7 +1,7 @@
 # How plugins work
 
-Every feature in ReliaForge is a plugin. This page explains the four rules that govern how plugins
-load, talk to each other, expose UIs, and read configuration.
+Every feature in ReliaForge is a plugin. This page explains the rules that govern how plugins
+load, talk to each other, expose UIs, enforce roles, and read configuration.
 
 ## Anatomy of a plugin
 
@@ -12,7 +12,7 @@ file. The manifest tells ReliaForge:
 - the Python class to load (`entrypoint`, e.g. `"plugin:Plugin"`);
 - which Python services it exports (`capabilities`) and which peer plugins it depends on
   (`dependencies`);
-- whether it ships a browser UI bundle (`frontend.ui_mode = "esm"`).
+- which console UI mode it uses (`frontend.ui_mode`: `"none"`, `"schema"`, or `"esm"`).
 
 ## Run state vs upstream health
 
@@ -28,19 +28,23 @@ two distinct statuses so you can tell a broken plugin apart from a downed upstre
 
 Every running plugin mounts its FastAPI router under `/api/v1/plugins/{plugin_id}`.
 
-- **API-only plugins** work immediately via `curl`, CI scripts, or bots, and appear in the console's
-  Plugins page for status and start/stop control.
-- **Full-stack plugins** also set `frontend.ui_mode = "esm"` in `manifest.json`. The backend serves
-  their compiled JS/CSS from `/api/v1/plugins/{plugin_id}/ui/*`, and the console mounts their
-  sidebar routes and overview widgets automatically.
+- **API-only plugins (`ui_mode: "none"`)** work immediately via `curl`, CI scripts, or bots, and
+  appear in the console's Plugins page for status and `admin`-level start/stop control.
+- **Schema-driven runbooks (`ui_mode: "schema"`)** mount `/spec`, `/actions/{action_id}/preview`,
+  `/actions/{action_id}/execute`, `/runs/{run_id}`, and SSE `/runs/{run_id}/stream` via
+  `create_runbook_router`. The host console renders forms, confirmations, and live logs natively
+  without a frontend build step.
+- **Custom ESM workspaces (`ui_mode: "esm"`)** serve compiled JS/CSS from
+  `/api/v1/plugins/{plugin_id}/ui/*`, and the console mounts their sidebar routes and overview
+  widgets automatically.
 
 ## Sharing Python services across plugins
 
-Plugins running in the same backend process can share typed Python objects directly without extra
-HTTP hops. For example, `ops_audit` registers `ops_audit.writer` and `ops_audit.reader`; sibling
-plugins (`proxmox`, `kubernetes`, `gitops_argocd`, `observability`) declare `ops_audit` as an
-`"optional": true` dependency and call `context.try_get_service(...)` so they still start cleanly if
-auditing is disabled.
+Plugins running in the same backend process share typed Python objects directly without extra
+HTTP hops. For example, `ops_audit` registers `ops_audit.recorder`, `ops_audit.writer`, and
+`ops_audit.reader`; sibling infrastructure plugins and schema runbooks declare `ops_audit` as an
+`"optional": true` dependency and call `context.try_get_service(...)` so they still start cleanly
+if auditing is disabled.
 
 ## Configuration and secrets
 
@@ -49,6 +53,9 @@ Plugin configuration comes strictly from environment variables prefixed with
 
 - Control which plugins load with `RELIAFORGE_PLUGIN_PATHS`, `RELIAFORGE_PLUGIN_ENTRY_POINTS`,
   `RELIAFORGE_ENABLED_PLUGINS`, and `RELIAFORGE_DISABLED_PLUGINS`.
+- Enforce 3-tier RBAC (`viewer` < `operator` < `admin`) in proxy mode with
+  `RELIAFORGE_PROXY_GROUPS_HEADER`, `RELIAFORGE_RBAC_OPERATOR_GROUPS`, and
+  `RELIAFORGE_RBAC_ADMIN_GROUPS`.
 - The console displays field names, types, and non-secret defaults only. Live values and secrets
   never leave the backend. See the backend's
   [plugin settings guide](https://github.com/ReliaForge/reliaforge-backend/blob/main/docs/plugin-development.md)

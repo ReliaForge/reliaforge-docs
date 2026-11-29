@@ -33,12 +33,18 @@ public browser bundles.
 When `RELIAFORGE_AUTH_MODE=proxy` is set:
 
 1. Restrict `RELIAFORGE_PROXY_TRUSTED_NETWORKS` to the exact CIDR of your reverse proxy or ingress gateway.
-2. Inject the authenticated operator header (default `X-ReliaForge-Identity`) and the shared secret
-   header (`X-ReliaForge-Proxy-Secret`, matching `RELIAFORGE_PROXY_SHARED_SECRET`) at the proxy layer,
-   stripping any client-supplied copies first.
-3. Ensure the proxy preserves its direct TCP peer address to the backend and forwards WebSocket
-   upgrade requests with the same auth headers.
-4. Set `RELIAFORGE_TRUSTED_ORIGINS` only if browsers connect from an origin other than the backend's
+2. Strip any client-supplied identity, secret, or group headers at the proxy layer, then inject the
+   authenticated operator header (default `X-ReliaForge-Identity`), the shared secret header
+   (`X-ReliaForge-Proxy-Secret`, matching `RELIAFORGE_PROXY_SHARED_SECRET`), and the user's groups
+   header (default `X-ReliaForge-Groups`, configurable via `RELIAFORGE_PROXY_GROUPS_HEADER`,
+   accepting comma-separated values or a JSON array).
+3. Configure `RELIAFORGE_RBAC_OPERATOR_GROUPS` and `RELIAFORGE_RBAC_ADMIN_GROUPS` for 3-tier RBAC
+   (`viewer` < `operator` < `admin`). If both variables are left empty, authenticated proxy users
+   receive `admin` for v0.1 compatibility; once either is set, unmatched users resolve to read-only
+   `viewer`.
+4. Ensure the proxy preserves its direct TCP peer address to the backend and forwards WebSocket
+   upgrade requests with the same auth and group headers.
+5. Set `RELIAFORGE_TRUSTED_ORIGINS` only if browsers connect from an origin other than the backend's
    own host.
 
 If any required production auth setting is missing, `reliaforge` refuses to start.
@@ -50,8 +56,8 @@ npm run build:demo
 ```
 
 Generates the static hash-routed bundle published at `demo.reliaforge.dev`. It runs in the browser
-with built-in mock views for all six official plugins and makes no backend API calls. For frontend
-commands, see [`reliaforge-frontend`](https://github.com/ReliaForge/reliaforge-frontend).
+with built-in mock views and makes no backend API calls. For frontend commands, see
+[`reliaforge-frontend`](https://github.com/ReliaForge/reliaforge-frontend).
 
 Review the [security model](../reference/security.md) before exposing an instance outside a private
 network.
